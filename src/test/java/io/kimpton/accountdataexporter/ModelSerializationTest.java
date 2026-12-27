@@ -158,6 +158,7 @@ public class ModelSerializationTest
 		Assert.assertFalse(json.contains("\"bank\""));
 		Assert.assertFalse(json.contains("\"giantsFoundry\""));
 		Assert.assertFalse(json.contains("\"sailingIslands\""));
+		Assert.assertFalse(json.contains("\"sailingBoats\""));
 		Assert.assertTrue(json.contains("\"rsn\":\"Zezima\""));
 	}
 }

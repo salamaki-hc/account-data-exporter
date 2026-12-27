@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.7.0",
+  "schemaVersion": "1.8.0",
   "exportVersion": "0.9.8",
   "timestamp": 1782173612072,
   "timestampIso": "2026-06-23T00:13:32.072009500Z",
@@ -5849,6 +5849,31 @@
       { "name": "Dragon keel", "learned": false, "lockboxIsland": "Grimstone", "lockboxOpened": false },
       { "name": "Ballistic attractor", "learned": false },
       { "name": "Bosun's workbench", "learned": false }
+    ]
+  },
+  "sailingBoats": {
+    "owned": 1,
+    "boats": [
+      {
+        "slot": 1,
+        "name": "Swift Tern",
+        "type": "sloop",
+        "temporary": false,
+        "state": "docked",
+        "port": "Port Sarim",
+        "hull": "Wooden hull",
+        "keel": "Bronze keel",
+        "helm": "Mithril helm",
+        "sails": "Oak mast and linen sails",
+        "brazier": { "built": false },
+        "facilities": [
+          { "hotspot": 0, "built": true, "name": "Mithril salvaging hook" },
+          { "hotspot": 1, "built": true, "name": "Mithril salvaging hook" },
+          { "hotspot": 2, "built": true, "name": "Mahogany cargo hold" },
+          { "hotspot": 3, "built": true, "name": "Salvaging station" },
+          { "hotspot": 4, "built": false }
+        ]
+      }
     ]
   }
 }

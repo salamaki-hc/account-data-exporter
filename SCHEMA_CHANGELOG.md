@@ -13,6 +13,28 @@ Bump rules: **major** = breaking change · **minor** = new top-level content blo
 
 ---
 
+## 1.8.0: Sailing boats
+
+**Minor** · one new top-level content block · backward-compatible.
+
+`sailingBoats`: every owned boat with its name, type, whereabouts, hull, keel, helm, sails, brazier
+and what is built on each facility hotspot. Values that can't be read are absent, never reported as
+not built. Toggle default on.
+
+```json
+"sailingBoats": {
+  "owned": 1,
+  "boats": [ {
+    "slot": 1, "name": "Swift Tern", "type": "sloop", "temporary": false, "state": "docked", "port": "Port Sarim",
+    "hull": "Wooden hull", "keel": "Bronze keel", "helm": "Mithril helm", "sails": "Oak mast and linen sails",
+    "brazier": { "built": false },
+    "facilities": [ { "hotspot": 0, "built": true, "name": "Mithril salvaging hook" }, { "hotspot": 1, "built": false }, "..." ]
+  } ]
+}
+```
+
+---
+
 ## 1.7.0: Sailing islands
 
 **Minor** · one new top-level content block · backward-compatible.

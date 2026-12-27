@@ -24,7 +24,7 @@ A snapshot is produced on a game-tick heartbeat: starting 5 ticks after login, t
 
 | Field | Type | Meaning |
 |-------|------|---------|
-| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.7.0"`). Currently `1.7.0`. |
+| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.8.0"`). Currently `1.8.0`. |
 | `exportVersion` | string | Plugin/export build version (e.g. `"0.10.0"`). Informational. |
 
 `schemaVersion` is semver: **major** = breaking shape change (rename/remove/retype a field, restructure a block); **minor** = a new top-level content block added; **patch** = additive fields on an existing block. `1.0.0` was the initial launch. Consumers should branch on the **major** component — minor and patch changes are backward-compatible (treat unknown fields/blocks as optional). Per-version additions (with example blocks) are logged in [SCHEMA_CHANGELOG.md](SCHEMA_CHANGELOG.md).
@@ -58,6 +58,7 @@ absent and null are equivalent: "no data".
 | `exportEffects` | `effects` |
 | `exportGiantsFoundry` | `giantsFoundry` |
 | `exportSailingIslands` | `sailingIslands` |
+| `exportSailingBoats` | `sailingBoats` |
 
 The identity/meta header and value totals (below) are always present.
 
@@ -567,6 +568,37 @@ Each entry in `schematics`:
 | `lockboxOpened` | boolean \| absent | Whether that lockbox has been opened. Absent for the same two. |
 
 Not exported: small keys and medallion fragments, which are items and show up in the item containers.
+
+---
+
+## `sailingBoats` (object)
+
+Every owned boat and the parts installed on it, read from client vars and the game's own tables.
+Behind the "Sailing boats" toggle. Added in 1.8.0.
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `owned` | int | Number of entries in `boats`, 0 to 5. |
+| `boats` | array | One entry per owned boat in slot order, see below. Empty when no boat is owned. |
+
+Each entry in `boats`. An absent field means the value could not be read, unless noted:
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `slot` | int | Boat slot, 1 to 5. |
+| `name` | string \| absent | The boat's name. |
+| `type` | string \| absent | Boat type in lower case, e.g. `raft`, `skiff`, `sloop`. |
+| `temporary` | boolean \| absent | True for a boat the game lends out, e.g. during a quest. |
+| `state` | string | `docked`, `aboard`, `shipyard`, `at_sea`, `lost`, `capsized` or `bottled`. |
+| `port` | string \| absent | Where it is docked. Only present when `state` is `docked`. |
+| `hull` | string \| absent | Installed hull, e.g. `Wooden hull`. |
+| `keel` | string \| absent | Installed keel. Also absent on boats that have none (rafts). |
+| `helm` | string \| absent | Installed helm. |
+| `sails` | string \| absent | Installed mast and sails, e.g. `Oak mast and linen sails`. |
+| `brazier` | object \| absent | `{ "built": bool, "name": string \| absent }`. Also absent on boats that can't have one. |
+| `facilities` | array \| absent | Every facility hotspot on the boat, empty ones included: `{ "hotspot": int, "built": bool, "name": string \| absent }`. `hotspot` counts from 0. |
+
+`built` is always reliable: when something is built but its name can't be read, `built` is true and `name` is absent.
 
 ## Notes for consumers
 

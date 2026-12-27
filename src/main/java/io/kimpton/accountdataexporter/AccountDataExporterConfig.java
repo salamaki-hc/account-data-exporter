@@ -311,6 +311,18 @@ public interface AccountDataExporterConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "exportSailingBoats",
+		name = "Sailing boats",
+		description = "<p width='250'>Export every owned boat: name, type, where it is, and the parts and facilities installed on it.</p>",
+		section = sectionsSection,
+		position = 22
+	)
+	default boolean exportSailingBoats()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "exportCombatAchievementTasks",
 		name = "Combat achievement task list",
 		description = "<p width='250'>Include the full per-task list in the combat achievements section. Off exports tier totals only, which keeps the snapshot much smaller.</p>",

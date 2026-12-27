@@ -60,6 +60,7 @@ public class Snapshot
 	HunterRumours hunterRumours;
 	GiantsFoundry giantsFoundry;
 	SailingIslands sailingIslands;
+	SailingBoats sailingBoats;
 	BankTags bankTags;
 	InventorySetups inventorySetups;
 }
