@@ -323,6 +323,18 @@ public interface AccountDataExporterConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "exportSailingCharting",
+		name = "Sailing charting",
+		description = "<p width='250'>Export every sea charting task with its sea, ocean, level and whether it is completed.</p>",
+		section = sectionsSection,
+		position = 23
+	)
+	default boolean exportSailingCharting()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "exportCombatAchievementTasks",
 		name = "Combat achievement task list",
 		description = "<p width='250'>Include the full per-task list in the combat achievements section. Off exports tier totals only, which keeps the snapshot much smaller.</p>",

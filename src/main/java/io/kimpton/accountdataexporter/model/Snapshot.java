@@ -61,6 +61,7 @@ public class Snapshot
 	GiantsFoundry giantsFoundry;
 	SailingIslands sailingIslands;
 	SailingBoats sailingBoats;
+	SailingCharting sailingCharting;
 	BankTags bankTags;
 	InventorySetups inventorySetups;
 }

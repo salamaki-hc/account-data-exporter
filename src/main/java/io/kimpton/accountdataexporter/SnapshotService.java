@@ -10,6 +10,7 @@ import io.kimpton.accountdataexporter.exporters.HunterRumourBuilder;
 import io.kimpton.accountdataexporter.exporters.InventorySetupsBuilder;
 import io.kimpton.accountdataexporter.exporters.QuestsBuilder;
 import io.kimpton.accountdataexporter.exporters.SailingBoatsBuilder;
+import io.kimpton.accountdataexporter.exporters.SailingChartingBuilder;
 import io.kimpton.accountdataexporter.exporters.SailingIslandsBuilder;
 import io.kimpton.accountdataexporter.exporters.SlayerBuilder;
 import io.kimpton.accountdataexporter.model.Animation;
@@ -50,7 +51,7 @@ class SnapshotService
 {
 	// Semantic schema version: major = breaking shape change, minor = new top-level
 	// content block, patch = additive fields on an existing block. 1.0.0 = launch.
-	static final String SCHEMA_VERSION = "1.8.0";
+	static final String SCHEMA_VERSION = "1.9.0";
 	static final String EXPORT_VERSION = "0.10.0";
 
 	@Inject
@@ -76,6 +77,9 @@ class SnapshotService
 
 	@Inject
 	private SailingBoatsBuilder sailingBoatsBuilder;
+
+	@Inject
+	private SailingChartingBuilder sailingChartingBuilder;
 
 	@Inject
 	private AchievementDiaryBuilder achievementDiaryBuilder;
@@ -279,6 +283,10 @@ class SnapshotService
 		if (config.exportSailingBoats())
 		{
 			b.sailingBoats(sailingBoatsBuilder.build());
+		}
+		if (config.exportSailingCharting())
+		{
+			b.sailingCharting(sailingChartingBuilder.build());
 		}
 		if (config.exportBankTags())
 		{

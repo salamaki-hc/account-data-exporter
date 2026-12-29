@@ -13,6 +13,25 @@ Bump rules: **major** = breaking change · **minor** = new top-level content blo
 
 ---
 
+## 1.9.0: Sailing charting
+
+**Minor** · one new top-level content block · backward-compatible.
+
+`sailingCharting`: every sea charting task with its type, level, sea, ocean, hazard and whether it is
+completed. `miscellaneous` marks the 33 tasks that don't count towards their sea. Toggle default on.
+
+```json
+"sailingCharting": {
+  "completed": 13, "total": 358,
+  "tasks": [
+    { "name": "Find a crashed glider south of the Karamja Shipyard.", "type": "generic", "level": 1, "sea": "Kharidian Sea", "ocean": "Ardent Ocean", "miscellaneous": false, "completed": true },
+    "..."
+  ]
+}
+```
+
+---
+
 ## 1.8.0: Sailing boats
 
 **Minor** · one new top-level content block · backward-compatible.

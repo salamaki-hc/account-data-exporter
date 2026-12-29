@@ -24,7 +24,7 @@ A snapshot is produced on a game-tick heartbeat: starting 5 ticks after login, t
 
 | Field | Type | Meaning |
 |-------|------|---------|
-| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.8.0"`). Currently `1.8.0`. |
+| `schemaVersion` | string | Semantic version of the data shape (e.g. `"1.9.0"`). Currently `1.9.0`. |
 | `exportVersion` | string | Plugin/export build version (e.g. `"0.10.0"`). Informational. |
 
 `schemaVersion` is semver: **major** = breaking shape change (rename/remove/retype a field, restructure a block); **minor** = a new top-level content block added; **patch** = additive fields on an existing block. `1.0.0` was the initial launch. Consumers should branch on the **major** component — minor and patch changes are backward-compatible (treat unknown fields/blocks as optional). Per-version additions (with example blocks) are logged in [SCHEMA_CHANGELOG.md](SCHEMA_CHANGELOG.md).
@@ -59,6 +59,7 @@ absent and null are equivalent: "no data".
 | `exportGiantsFoundry` | `giantsFoundry` |
 | `exportSailingIslands` | `sailingIslands` |
 | `exportSailingBoats` | `sailingBoats` |
+| `exportSailingCharting` | `sailingCharting` |
 
 The identity/meta header and value totals (below) are always present.
 
@@ -599,6 +600,33 @@ Each entry in `boats`. An absent field means the value could not be read, unless
 | `facilities` | array \| absent | Every facility hotspot on the boat, empty ones included: `{ "hotspot": int, "built": bool, "name": string \| absent }`. `hotspot` counts from 0. |
 
 `built` is always reliable: when something is built but its name can't be read, `built` is true and `name` is absent.
+
+---
+
+## `sailingCharting` (object)
+
+Sea charting progress, read from client vars. Behind the "Sailing charting" toggle. Added in 1.9.0.
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `completed` | int | Charting tasks completed, 0 to 358. |
+| `total` | int | 358. |
+| `tasks` | array | All 358 tasks, incomplete ones included, ordered by ocean and sea. See below. |
+
+Each entry in `tasks`:
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `name` | string | The hint from the captain's log. Unique within a sea, not overall. |
+| `type` | string | `generic`, `spyglass`, `crate`, `current`, `diving` or `weather`. |
+| `level` | int | Sailing level needed: the highest of what the charting tool, the hazard and the dock need. |
+| `sea` | string | Sea the task is in, e.g. `Soul Bay`. |
+| `ocean` | string | Ocean that sea is in, e.g. `Shrouded Ocean`. |
+| `miscellaneous` | boolean | True for the 33 tasks the captain's log files under Miscellaneous. They lie in `sea` but don't count towards completing it or its ocean. |
+| `hazard` | string \| absent | Hazard to sail through to reach the task, e.g. `Fetid waters`. Absent when there is none. |
+| `completed` | boolean | Whether the task is done. |
+
+`level` alone doesn't mean a task is reachable: a hazard needs the right part on the boat, and some charting tools come from quests.
 
 ## Notes for consumers
 
